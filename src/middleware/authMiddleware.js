@@ -3,6 +3,7 @@ const dbHelper = require("../helper/dbHelper");
 const responseHelper = require("../helper/responseHelper");
 const ApiError = require("../utils/ApiError");
 const { statusCode, messages } = require("../utils/constant");
+const model = require("../database/models")
 
 const authMiddleware = async (req, res, next) => {
     try {
@@ -18,7 +19,7 @@ const authMiddleware = async (req, res, next) => {
         const verificationRes = await commonHelper.verifySignature(token);
 
         const findUser = await dbHelper.getData(
-            users,
+            model.user,
             ["id", "email"],
             { where: { id: verificationRes.id } },
             true

@@ -6,8 +6,8 @@ const authMiddleware = require("../middleware/authMiddleware.js");
 const express = require("express");
 const indexRoutes = express.Router();
 
-indexRoutes.use("/auth", authRoutes);
+indexRoutes.use("/", authMiddleware, categoryRoutes);
 
-indexRoutes.use("/",  categoryRoutes);
+indexRoutes.use("/auth", authRoutes);
 
 module.exports = indexRoutes;
